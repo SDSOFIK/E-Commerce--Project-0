@@ -52,12 +52,20 @@ const limiter = rateLimit({
     app.use("/api/v01/get-file", exprcess.static("uploads"));
 
 
+// Serve static files for the super-admin frontend
+    // app.use(
+    //     "/super-admin",
+    //     exprcess.static(path.join(__dirname, "client", "super-admin", "dist"),{
+    //         index: false,
+    //     })
+    // );
+    // app.get("/super-admin/*", (req, res) => {
+    //     res.sendFile(path.join(__dirname, "client", "super-admin", "dist", "index.html"));
+    // });
 
-    app.use(
-        exprcess.static(path.join(__dirname, "client", "super-admin", "dist"),{
-            index: false,
-        })
-    );
-    app.get("/")
+    // app.use(exprcess.static(path.join(__dirname, "client", "ecommerce", "dist")));
+    // app.get("*", (req, res) => {
+    //     res.sendFile(path.join(__dirname, "client", "ecommerce", "dist", "index.html"));
+    // });
 
     module.exports = app;
